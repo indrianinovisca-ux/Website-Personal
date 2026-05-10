@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Web App 🚀</title>
+
+    <style>
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+            margin: 0;
+            padding: 20px;
+            transition: 0.5s;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        h2 {
+            color: #555;
+        }
+
+        .section {
+            margin-top: 25px;
+            padding: 15px;
+            border-radius: 10px;
+            background: #fafafa;
+        }
+
+        input {
+            padding: 10px;
+            width: 65%;
+            border-radius: 8px;
+            border: 1px solid #7c7979;
+        }
+
+        button {
+            padding: 10px 15px;
+            border: none;
+            background: #f857a8;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #a04577;
+        }
+
+        li {
+            margin-top: 8px;
+            padding: 10px;
+            background: #f5f5f5;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+            list-style: none;
+        }
+
+        li:hover {
+            background: #ffe5e5;
+            transform: scale(1.02);
+        }
+
+        #output {
+            font-weight: bold;
+            color: #333;
+        }
+
+        .profile {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            text-align: center;
+        }
+
+        .profile img {
+            width: 180px;
+            border-radius: 15px;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+        }
+
+        #teks {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Mini Web App 😎</h1>
+
+    <!-- PROFIL -->
+    <div class="section">
+
+        <div class="profile">
+
+            <h2>Profil Saya</h2>
+
+            <img src="upik.jpeg" alt="Foto Saya">
+
+            <h3>Nama</h3>
+            <p>Novisca Indriani</p>
+
+            <h3>Tentang Saya</h3>
+
+            <p>
+                Saya sedang belajar Web Modern
+                dan ingin menjadi programmer profesional 🚀
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- UBAH TEKS -->
+    <div class="section">
+
+        <h2>Manipulasi DOM</h2>
+
+        <p id="teks">Ini teks awal</p>
+
+        <button onclick="ubahTeks()">
+            Ubah Teks
+        </button>
+
+        <button onclick="ubahWarna()">
+            Ubah Warna
+        </button>
+
+    </div>
+
+
+    <!-- INPUT NAMA -->
+    <div class="section">
+
+        <h2>Masukkan Nama</h2>
+
+        <input
+            type="text"
+            id="namaInput"
+            placeholder="Ketik nama..."
+        >
+
+        <button onclick="tampilkanNama()">
+            Tampilkan
+        </button>
+
+        <p id="hasilNama"></p>
+
+    </div>
+
+
+    <!-- REALTIME INPUT -->
+    <div class="section">
+
+        <h2>Ketik Bebas (Realtime)</h2>
+
+        <input
+            type="text"
+            id="inputKetik"
+            placeholder="Ketik sesuatu..."
+        >
+
+        <p id="output"></p>
+
+    </div>
+
+
+    <!-- HOBI -->
+    <div class="section">
+
+        <h2>Daftar Hobi</h2>
+
+        <input
+            type="text"
+            id="hobiInput"
+            placeholder="Masukkan hobi"
+        >
+
+        <button onclick="tambahHobi()">
+            Tambah
+        </button>
+
+        <button onclick="hapusSemua()">
+            Hapus Semua
+        </button>
+
+        <ul id="listHobi"></ul>
+
+    </div>
+
+
+    <!-- SEARCH HOBI -->
+    <div class="section">
+
+        <h2>Cari Hobi 🔍</h2>
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Cari hobi..."
+        >
+
+        <ul id="hasilSearch"></ul>
+
+    </div>
+
+</div>
+
+
+<script>
+
+    // =====================
+    // ALERT AWAL
+    // =====================
+    alert("Selamat datang di website saya!");
+
+
+    // =====================
+    // UBAH TEKS
+    // =====================
+    function ubahTeks() {
+
+        document.getElementById("teks")
+            .innerHTML = "Teks berubah! 🔥";
+    }
+
+
+    // =====================
+    // UBAH WARNA
+    // =====================
+    function ubahWarna() {
+
+        document.body.style.background =
+            "linear-gradient(135deg, #ff9a9e, #fad0c4)";
+    }
+
+
+    // =====================
+    // TAMPILKAN NAMA
+    // =====================
+    const tampilkanNama = () => {
+
+        const nama =
+            document.getElementById("namaInput").value;
+
+        if (nama === "") {
+
+            alert("Nama tidak boleh kosong!");
+
+            return;
+        }
+
+        document.getElementById("hasilNama")
+            .innerHTML = `Halo ${nama} 👋`;
+    }
+
+
+    // =====================
+    // REALTIME INPUT
+    // =====================
+    document.getElementById("inputKetik")
+        .addEventListener("keyup", function () {
+
+            document.getElementById("output")
+                .innerHTML = this.value;
+        });
+
+
+    // =====================
+    // LOCAL STORAGE HOBI
+    // =====================
+    let daftarHobi =
+        JSON.parse(localStorage.getItem("hobi")) || [];
+
+
+    // =====================
+    // TAMBAH HOBI
+    // =====================
+    const tambahHobi = () => {
+
+        const input =
+            document.getElementById("hobiInput");
+
+        const hobi = input.value;
+
+        if (hobi === "") {
+
+            alert("Hobi tidak boleh kosong!");
+
+            return;
+        }
+
+        daftarHobi.push(hobi);
+
+        localStorage.setItem(
+            "hobi",
+            JSON.stringify(daftarHobi)
+        );
+
+        renderHobi();
+
+        input.value = "";
+    }
+
+
+    // =====================
+    // RENDER HOBI
+    // =====================
+    const renderHobi = () => {
+
+        const list =
+            document.getElementById("listHobi");
+
+        list.innerHTML = "";
+
+        daftarHobi.forEach((item, index) => {
+
+            const li =
+                document.createElement("li");
+
+            li.textContent = item;
+
+            li.onclick = () => {
+
+                daftarHobi =
+                    daftarHobi.filter((_, i) => i !== index);
+
+                localStorage.setItem(
+                    "hobi",
+                    JSON.stringify(daftarHobi)
+                );
+
+                renderHobi();
+
+                cariHobi();
+            };
+
+            list.appendChild(li);
+        });
+    }
+
+
+    // =====================
+    // HAPUS SEMUA
+    // =====================
+    const hapusSemua = () => {
+
+        daftarHobi = [];
+
+        localStorage.removeItem("hobi");
+
+        renderHobi();
+
+        cariHobi();
+    }
+
+
+    // =====================
+    // SEARCH HOBI
+    // =====================
+    const cariHobi = () => {
+
+        const keyword =
+            document.getElementById("searchInput")
+            .value
+            .toLowerCase();
+
+        const hasil =
+            daftarHobi.filter(hobi =>
+                hobi.toLowerCase().includes(keyword)
+            );
+
+        const list =
+            document.getElementById("hasilSearch");
+
+        list.innerHTML = "";
+
+        if (hasil.length === 0) {
+
+            list.innerHTML =
+                "<li>Tidak ditemukan</li>";
+
+            return;
+        }
+
+        hasil.forEach(item => {
+
+            const li =
+                document.createElement("li");
+
+            li.textContent = item;
+
+            list.appendChild(li);
+        });
+    }
+
+
+    // =====================
+    // EVENT SEARCH
+    // =====================
+    document.getElementById("searchInput")
+        .addEventListener("keyup", cariHobi);
+
+
+    // =====================
+    // LOAD AWAL
+    // =====================
+    renderHobi();
+
+    cariHobi();
+
+</script>
+
+</body>
+</html>
